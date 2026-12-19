@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNOW — Deep Focus, Screen Shield &amp; Study Jam</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --card: rgba(16, 23, 39, 0.86);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% -10%, rgba(56, 189, 248, 0.22), transparent 46%),
+                  radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.18), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: 0.08em; }
+    .badge { font-size: 12px; font-weight: 700; color: var(--success); background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); padding: 4px 10px; border-radius: 999px; }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04101f; }
+    .btn-ghost { background: rgba(148, 163, 184, 0.12); color: var(--text); border: 1px solid var(--border); }
+    .section { margin-top: 46px; }
+    .section h2 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .edition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .edition-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
+    .edition-card ul { list-style: none; margin: 12px 0 18px; color: var(--muted); font-size: 14px; }
+    .edition-card li { padding: 3px 0; }
+    .edition-card li::before { content: "• "; color: var(--accent); font-weight: bold; }
+    .steps { counter-reset: s; display: grid; gap: 10px; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+    .step strong { color: var(--text); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">❄️ SNOW <span class="badge">v1.1.100</span></div>
+      <a class="btn btn-ghost" href="https://github.com/hello-iam/SNOW-Releases/releases/latest">GitHub Releases</a>
+    </header>
+
+    <section class="hero">
+      <h1>Deep Focus That Refuses to Blink</h1>
+      <p>
+        SNOW combines a 3D Earth focus chamber, short-form video blocker, anti-uninstall protection,
+        and end-to-end encrypted Study Jam rooms — optimized natively for Android phones and tablets.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
+          Download Latest APK (Phone &amp; Tablet)
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk.sha256">
+          SHA-256 Checksum
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Choose Your Device</h2>
+      <div class="edition-grid">
+        <div class="card edition-card">
+          <div class="edition-tag">Android Phone Edition</div>
+          <h3>Phones (Android 8–16)</h3>
+          <p>Tuned for compact &amp; tall screens including Samsung Galaxy S21 FE, Pixel, OnePlus, Redmi, Realme, and Vivo.</p>
+          <ul>
+            <li>Portrait-first 3D Earth timer dock with compact landscape controls</li>
+            <li>Payment Safe Auto-Pause for PhonePe, GPay, Paytm &amp; banking apps</li>
+            <li>One UI uninstall notification guard &amp; Device Admin lock</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
+            Download for Phone
+          </a>
+        </div>
+        <div class="card edition-card">
+          <div class="edition-tag">Android Tablet Edition</div>
+          <h3>Tablets (Large Screen)</h3>
+          <p>Automatically activates tablet geometry and memory tuning on Galaxy Tab S7 FE (4/6 GB) and wide displays.</p>
+          <ul>
+            <li>Two-pane Focus &amp; Insights layout with side navigation rail</li>
+            <li>Memory-tuned 2048px PBR 3D textures for smooth sustained FPS</li>
+            <li>Split-screen aware timers, Study Jam &amp; alarm controls</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
+            Download for Tablet
+          </a>
+        </div>
+      </div>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 12px;">
+        Both buttons install SNOW's single unified adaptive universal APK (<code>com.snow.app</code>), keeping automatic in-app updates working cleanly across every device.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Why Use SNOW</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Real Friction Against Distractions</h3>
+          <p>Blocks Instagram Reels, YouTube Shorts, TikTok, and chosen distracting apps while leaving UPI payments and essential calls untouched.</p>
+        </div>
+        <div class="card">
+          <h3>Encrypted Study Jam (Firebase)</h3>
+          <p>Start a synced study room and share a clickable WhatsApp link. AES-256-GCM + ECDSA host-signed rooms include persistent host recovery and offline-host safety exits.</p>
+        </div>
+        <div class="card">
+          <h3>No Google Login Required</h3>
+          <p>Onboards with a private anonymous Firebase token sealed inside Android Keystore app storage, plus a one-time Recovery Code for phone upgrades.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud-Verified Unlocks &amp; Refills</h3>
+          <p>Submit anti-uninstall requests and UPI drink pack orders directly through Firebase with global duplicate-UTR protection and one-time unlock codes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Quick Install Steps</h2>
+      <div class="steps">
+        <div class="step"><strong>1.</strong> Download and tap <code>SNOW-universal-release.apk</code>. Allow "Install unknown apps" if asked.</div>
+        <div class="step"><strong>2.</strong> Clear Play Protect if prompted (<em>More details → Install anyway</em>).</div>
+        <div class="step"><strong>3.</strong> On Android 13–16, open <em>App Info → ⋮ → Allow restricted settings</em> before turning on Accessibility Guard.</div>
+        <div class="step"><strong>4.</strong> Grant Display Over Apps, Device Admin Uninstall Lock, and Usage Access, then tap <strong>Create Private ID</strong>.</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Signed official releases · Package <code>com.snow.app</code> ·
+        <a href="https://github.com/hello-iam/SNOW-Releases">hello-iam/SNOW-Releases</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

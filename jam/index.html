@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open SNOW Study Jam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #050811;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(16, 23, 39, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    p { font-size: 14px; color: #94a3b8; margin-bottom: 18px; line-height: 1.5; }
+    .code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 8px 16px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .primary { background: linear-gradient(135deg, #60a5fa, #38bdf8); color: #04101f; }
+    .secondary { background: rgba(148, 163, 184, 0.14); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .note { font-size: 12px; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>SNOW Study Jam Invite</h1>
+    <p id="status">Opening your encrypted Study Jam room inside SNOW...</p>
+    <div id="roomCode" class="code" style="display:none;"></div>
+    <a id="openBtn" class="btn primary" href="snow://jam">Open in SNOW</a>
+    <button id="copyBtn" class="btn secondary" type="button">Copy Full Room Link</button>
+    <a class="btn secondary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
+      Need SNOW? Download Latest APK
+    </a>
+    <p class="note">Works best with SNOW v1.1.100 or newer. Tap "Open in SNOW" if your browser did not launch the app automatically.</p>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qs = window.location.search || '';
+      var code = (params.get('code') || '').trim().toUpperCase();
+      var schemeUrl = 'snow://jam' + qs;
+      var intentUrl = 'intent://jam' + qs + '#Intent;scheme=snow;package=com.snow.app;S.browser_fallback_url=' +
+        encodeURIComponent('https://hello-iam.github.io/SNOW-Releases/') + ';end';
+      var isAndroid = /Android/i.test(navigator.userAgent || '');
+
+      if (code) {
+        var el = document.getElementById('roomCode');
+        el.textContent = code;
+        el.style.display = 'inline-block';
+      }
+
+      var openBtn = document.getElementById('openBtn');
+      openBtn.href = isAndroid ? intentUrl : schemeUrl;
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        var text = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            document.getElementById('copyBtn').textContent = 'Copied!';
+          }).catch(function () {});
+        }
+      });
+
+      if (code) {
+        setTimeout(function () {
+          window.location.href = isAndroid ? intentUrl : schemeUrl;
+        }, 250);
+      } else {
+        document.getElementById('status').textContent = 'Open this link directly from a Study Jam invite message.';
+      }
+    })();
+  </script>
+</body>
+</html>
