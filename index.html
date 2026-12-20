@@ -3,161 +3,782 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SNOW — Deep Focus, Screen Shield &amp; Study Jam</title>
+  <title>SNOW — Calm Focus, Study Guard &amp; Synced Sessions for Android</title>
+  <meta name="description" content="SNOW is a quiet, strict focus app for Android phones and tablets. Block short-form feeds without blocking your study apps or UPI payments, protect sessions from impulse uninstalls, and study together in encrypted Study Jam rooms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050811;
-      --card: rgba(16, 23, 39, 0.86);
-      --border: rgba(148, 163, 184, 0.22);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-2: #38bdf8;
-      --success: #34d399;
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #efeee9;
+      --ink: #12161c;
+      --muted: #56606d;
+      --faint: #7b8492;
+      --line: #e2e0d8;
+      --accent: #0b5d7a;
+      --accent-hover: #08485f;
+      --accent-soft: #e6f2f6;
+      --ok: #1d6f4e;
+      --ok-soft: #e7f4ee;
+      --no: #8f3338;
+      --no-soft: #f9ecec;
+      --max: 980px;
+      --radius: 14px;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1216;
+        --surface: #161b22;
+        --surface-soft: #1d242d;
+        --ink: #eef1f5;
+        --muted: #a1aab6;
+        --faint: #76808e;
+        --line: #272f3a;
+        --accent: #5ab1cf;
+        --accent-hover: #7bc4dc;
+        --accent-soft: #152b34;
+        --ok: #5bc293;
+        --ok-soft: #152920;
+        --no: #e18489;
+        --no-soft: #2e191b;
+      }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 20% -10%, rgba(56, 189, 248, 0.22), transparent 46%),
-                  radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.18), transparent 40%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: 0.08em; }
-    .badge { font-size: 12px; font-weight: 700; color: var(--success); background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); padding: 4px 10px; border-radius: 999px; }
-    .hero { text-align: center; max-width: 760px; margin: 0 auto 44px; }
-    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04101f; }
-    .btn-ghost { background: rgba(148, 163, 184, 0.12); color: var(--text); border: 1px solid var(--border); }
-    .section { margin-top: 46px; }
-    .section h2 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    .edition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .edition-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
-    .edition-card ul { list-style: none; margin: 12px 0 18px; color: var(--muted); font-size: 14px; }
-    .edition-card li { padding: 3px 0; }
-    .edition-card li::before { content: "• "; color: var(--accent); font-weight: bold; }
-    .steps { counter-reset: s; display: grid; gap: 10px; }
-    .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
-    .step strong { color: var(--text); }
-    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--accent); text-decoration: none; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .brand-mark { color: #0c1419; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg) !important;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .version-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(44px, 7.2vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 34px;
+      font-weight: 400;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #091318; }
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover { border-color: var(--muted); }
+
+    .meta-line {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .meta-line a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 14px;
+      max-width: 22ch;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
+      margin-bottom: 36px;
+    }
+
+    /* Phone & Tablet universal split */
+    .split-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .panel-tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .panel h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .clean-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--faint);
+    }
+
+    .panel-note {
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--faint);
+    }
+
+    /* Feature ledger (editorial rows, not repetitive cards) */
+    .ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .ledger-row h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .ledger-row p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+
+    /* Does vs Does Not */
+    .promise-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .promise-head {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .head-yes { background: var(--ok-soft); color: var(--ok); }
+    .head-no { background: var(--no-soft); color: var(--no); }
+
+    .promise-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .promise-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .promise-list.yes li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .promise-list.no li::before {
+      content: "×";
+      position: absolute;
+      left: 0;
+      color: var(--no);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    /* Privacy points */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+    }
+
+    .privacy-item h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .privacy-item p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps {
+      border-top: 1px solid var(--line);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .step-num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .step p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .step strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* Verify bar */
+    .verify-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .verify-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .verify-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .verify-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      font-size: 13.5px;
+      color: var(--faint);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 56px 0 44px; }
+      section { padding: 48px 0; }
+      .split-two,
+      .privacy-grid { grid-template-columns: 1fr; gap: 16px; }
+      .ledger-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">❄️ SNOW <span class="badge">v1.1.110</span></div>
-      <a class="btn btn-ghost" href="https://github.com/hello-iam/SNOW-Releases/releases/latest">GitHub Releases</a>
-    </header>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line>
+            <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"></line>
+          </svg>
+        </span>
+        SNOW
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#how">Features</a>
+        <a class="hide-sm" href="#privacy">Privacy</a>
+        <a class="hide-sm" href="#install">Install</a>
+        <a href="https://github.com/hello-iam/SNOW-Releases/releases/latest">Releases</a>
+        <a class="nav-cta" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">Download</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero">
-      <h1>Deep Focus That Refuses to Blink</h1>
-      <p>
-        SNOW combines a 3D Earth focus chamber, short-form video blocker, anti-uninstall protection,
-        and end-to-end encrypted Study Jam rooms — optimized natively for Android phones and tablets.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
-          Download Latest APK (Phone &amp; Tablet)
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk.sha256">
-          SHA-256 Checksum
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Choose Your Device</h2>
-      <div class="edition-grid">
-        <div class="card edition-card">
-          <div class="edition-tag">Android Phone Edition</div>
-          <h3>Phones (Android 8–16)</h3>
-          <p>Tuned for compact &amp; tall screens including Samsung Galaxy S21 FE, Pixel, OnePlus, Redmi, Realme, and Vivo.</p>
-          <ul>
-            <li>Portrait-first 3D Earth timer dock with compact landscape controls</li>
-            <li>Payment Safe Auto-Pause for PhonePe, GPay, Paytm &amp; banking apps</li>
-            <li>One UI uninstall notification guard &amp; Device Admin lock</li>
-          </ul>
+  <main>
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span>v1.1.111 &middot; Android 8&ndash;16 &middot; Universal APK</span>
+        </div>
+        <h1>Focus that stays <em>locked</em> when willpower slips.</h1>
+        <p class="lead">
+          SNOW is a calm, strict focus tool for Android phones and tablets. It removes short-form feeds and distracting apps during study sessions, keeps educational apps and UPI payments running cleanly, and syncs group timers through encrypted Study Jam rooms.
+        </p>
+        <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
-            Download for Phone
+            Download APK for Android
+          </a>
+          <a class="btn btn-secondary" href="#install">
+            Install Guide
           </a>
         </div>
-        <div class="card edition-card">
-          <div class="edition-tag">Android Tablet Edition</div>
-          <h3>Tablets (Large Screen)</h3>
-          <p>Automatically activates tablet geometry and memory tuning on Galaxy Tab S7 FE (4/6 GB) and wide displays.</p>
-          <ul>
-            <li>Two-pane Focus &amp; Insights layout with side navigation rail</li>
-            <li>Memory-tuned 2048px PBR 3D textures for smooth sustained FPS</li>
-            <li>Split-screen aware timers, Study Jam &amp; alarm controls</li>
-          </ul>
-          <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
-            Download for Tablet
-          </a>
+        <div class="meta-line">
+          <span>Package: com.snow.app</span>
+          <span>Signed release &middot; Free download</span>
+          <a href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk.sha256">SHA-256 checksum</a>
         </div>
       </div>
-      <p style="color: var(--muted); font-size: 13px; margin-top: 12px;">
-        Both buttons install SNOW's single unified adaptive universal APK (<code>com.snow.app</code>), keeping automatic in-app updates working cleanly across every device.
-      </p>
-    </section>
+    </div>
 
-    <section class="section">
-      <h2>Why Use SNOW</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Real Friction Against Distractions</h3>
-          <p>Blocks Instagram Reels, YouTube Shorts, TikTok, and chosen distracting apps while leaving UPI payments and essential calls untouched.</p>
+    <section id="devices">
+      <div class="container">
+        <div class="section-kicker">One App, Every Screen</div>
+        <h2>Phone and tablet layouts, adapted automatically.</h2>
+        <p class="section-intro">
+          SNOW ships as one signed universal APK. It detects your screen size, aspect ratio, memory budget, and display refresh rate automatically so updates remain consistent across every Android device.
+        </p>
+        <div class="split-two">
+          <div class="panel">
+            <div class="panel-tag">Phone Layout</div>
+            <h3>Built for one-handed daily focus</h3>
+            <p>A portrait-first focus stage with compact landscape controls that keep the timer easy to reach on any phone size.</p>
+            <ul class="clean-list">
+              <li>Bottom glass dock for Focus, Insights, and Shield</li>
+              <li>Unobstructed portrait &amp; compact landscape timer controls</li>
+              <li>Light and dark themes tuned for comfortable night reading</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-tag">Tablet Layout</div>
+            <h3>Built for wide desk &amp; study setups</h3>
+            <p>Switches seamlessly to a side navigation rail and spacious two-pane layout tailored for wide screens and split-screen study.</p>
+            <ul class="clean-list">
+              <li>Side navigation rail with uncluttered wide-screen spacing</li>
+              <li>Automatic graphics and memory scaling for steady smoothness</li>
+              <li>Full support for landscape desks, split-screen, and alarms</li>
+            </ul>
+          </div>
         </div>
-        <div class="card">
-          <h3>Encrypted Study Jam (Firebase)</h3>
-          <p>Host up to 5 synced rooms and share a clickable link or 6-letter code. AES-256-GCM + ECDSA host-signed rooms include global server-time sync, persistent host recovery, and host-only exits.</p>
-        </div>
-        <div class="card">
-          <h3>No Google Login Required</h3>
-          <p>Onboards with a private anonymous Firebase token sealed inside Android Keystore app storage, plus a one-time Recovery Code for phone upgrades.</p>
-        </div>
-        <div class="card">
-          <h3>Cloud-Verified Unlocks &amp; Refills</h3>
-          <p>Submit anti-uninstall requests and UPI drink pack orders directly through Firebase with global duplicate-UTR protection and one-time unlock codes.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Quick Install Steps</h2>
-      <div class="steps">
-        <div class="step"><strong>1.</strong> Download and tap <code>SNOW-universal-release.apk</code>. Allow "Install unknown apps" if asked.</div>
-        <div class="step"><strong>2.</strong> Clear Play Protect if prompted (<em>More details → Install anyway</em>).</div>
-        <div class="step"><strong>3.</strong> On Android 13–16, open <em>App Info → ⋮ → Allow restricted settings</em> before turning on Accessibility Guard.</div>
-        <div class="step"><strong>4.</strong> Grant Display Over Apps, Device Admin Uninstall Lock, and Usage Access, then tap <strong>Create Private ID</strong>.</div>
+        <p class="panel-note">
+          Works across standard Android phones and tablets running Android 8.0 through Android 16.
+        </p>
       </div>
     </section>
 
-    <footer>
-      <p>
-        Signed official releases · Package <code>com.snow.app</code> ·
-        <a href="https://github.com/hello-iam/SNOW-Releases">hello-iam/SNOW-Releases</a>
-      </p>
-    </footer>
-  </div>
+    <section id="how">
+      <div class="container">
+        <div class="section-kicker">What It Does</div>
+        <h2>Designed for students, exam prep, and deep work.</h2>
+        <div class="ledger">
+          <div class="ledger-row">
+            <h3>Smart Study Guard</h3>
+            <p>Blocks Instagram Reels, YouTube Shorts, TikTok, Facebook, and gambling apps during active Focus blocks. Recognized educational platforms — including Physics Wallah, Unacademy, Vedantu, Allen, Aakash, Khan Academy, Coursera, Udemy, LeetCode, AnkiDroid, Notion, Obsidian, and more — stay allowed when Smart Study is active.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Context-Aware YouTube Filtering</h3>
+            <p>Hides the addictive Home, Subscriptions, and Shorts feeds so YouTube stays search-first during study time. A weighted on-device taxonomy distinguishes real lectures, tutorials, chemical reactions, and exam classes from gaming streams, pranks, trailers, and entertainment.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Encrypted Study Jam Rooms</h3>
+            <p>Host up to 5 concurrent rooms and invite friends with a clickable link or a 6-letter code. Messages are end-to-end encrypted (AES-256-GCM + ECDSA signatures), timers synchronize globally to server time, and hosts stay in full control of session starts, member removals, and exits.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Payment-Safe Auto-Pause</h3>
+            <p>Automatically steps out of the way when you open UPI, wallet, or banking apps so payments and security checks proceed cleanly without interference, then prompts you to re-enable protection when you return.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Anti-Uninstall Discipline</h3>
+            <p>Pairs Android Device Admin lock with uninstall-attempt shielding across Android skins, plus cloud-verified one-time unlock codes when you genuinely need to remove the app.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Clear Focus Insights &amp; Clock</h3>
+            <p>Tracks daily focus hours, screen-time balance, activity heatmaps, alarms, stopwatch, and world clock — with CSV export and direct in-app bug reporting that never requires a GitHub account.</p>
+          </div>
+          <div class="ledger-row">
+            <h3>Built-In Verified Updates</h3>
+            <p>Downloads and verifies new releases right inside Settings using SHA-256 integrity checks and signature pinning, installing cleanly in place without resetting your data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundaries">
+      <div class="container">
+        <div class="section-kicker">Honest Boundaries</div>
+        <h2>What SNOW does — and what it refuses to do.</h2>
+        <p class="section-intro">
+          A blocker only deserves deep permissions if its limits are completely clear.
+        </p>
+        <div class="split-two">
+          <div class="promise-col">
+            <span class="promise-head head-yes">SNOW Does</span>
+            <ul class="promise-list yes">
+              <li>Stay dormant outside active Focus sessions so your device feels normal when you are off duty.</li>
+              <li>Let phone calls, emergency tools, alarms, calculators, calendars, and banking apps run freely.</li>
+              <li>Keep recognized study, exam-prep, coding, and note-taking apps usable during Smart Focus.</li>
+              <li>Store your screen-time logs, focus history, and study insights locally on your device.</li>
+              <li>Verify every in-app APK update against the release checksum and signing certificate.</li>
+            </ul>
+          </div>
+          <div class="promise-col">
+            <span class="promise-head head-no">SNOW Never Does</span>
+            <ul class="promise-list no">
+              <li>Require a Google account, email password, or phone number to start using the app.</li>
+              <li>Read, upload, or sell your personal messages, passwords, photos, or keystrokes.</li>
+              <li>Send your screen text or YouTube watch history to external ad or analytics servers.</li>
+              <li>Include third-party ad SDKs, invasive trackers, or hidden data brokers.</li>
+              <li>Block or overlay UPI payment apps or banking security prompts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="section-kicker">Identity &amp; Security</div>
+        <h2>Private by architecture, not just by promise.</h2>
+        <p class="section-intro">
+          SNOW separates what belongs on your phone from the tiny amount of state needed for Study Jam sync, unlock verification, and optional reinstall recovery.
+        </p>
+        <div class="privacy-grid">
+          <div class="privacy-item">
+            <h3>Hardware Keystore Local Vault</h3>
+            <p>Session credentials and your recovery code are encrypted with AES-256-GCM using keys locked inside Android Keystore private app storage, excluded from cloud backups and shared folders.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>No Personal Identity Theft Surface</h3>
+            <p>Accounts use an anonymous cloud ID and a salted, one-way SHA-256 device fingerprint so SNOW recognizes your device after a reinstall without exposing raw identifiers, emails, or contacts.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>End-to-End Encrypted Rooms</h3>
+            <p>Study Jam room keys stay on participants&rsquo; devices. Control signals synced through the server are encrypted and signed by the host, preventing tampering or replay attacks.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>On-Device Content Classification</h3>
+            <p>YouTube and app filtering run locally on your device using SNOW&rsquo;s built-in taxonomy. No screenshots or video titles are streamed away to classify what you watch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-kicker">Getting Started</div>
+        <h2>First-time install on Android.</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <p><strong>Download the APK</strong> using the button above and allow &ldquo;Install unknown apps&rdquo; for your browser or Files app if prompted.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <p><strong>If Play Protect asks,</strong> tap <em>More details &rarr; Install anyway</em> (standard for independent signed APKs distributed directly on GitHub).</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <p><strong>Enable Restricted Settings (Android 13&ndash;16):</strong> open <em>App Info &rarr; &#8942; &rarr; Allow restricted settings</em> so Accessibility Guard can be enabled.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <p><strong>Finish onboarding:</strong> grant Accessibility Guard, Display Over Apps, Device Admin, and Usage Access, enter your name, and tap <strong>Create Private ID</strong>. Set battery usage to <em>Unrestricted</em> (or enable Autostart) for uninterrupted sessions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom: none; padding-bottom: 24px;">
+      <div class="container">
+        <div class="verify-box">
+          <div>
+            <h3>Verify your download</h3>
+            <p>Latest public build: <code>v1.1.111</code> &middot; Single adaptive APK for phones &amp; tablets.</p>
+          </div>
+          <div class="verify-links">
+            <a class="btn btn-primary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">Download APK</a>
+            <a class="btn btn-secondary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk.sha256">SHA-256</a>
+            <a class="btn btn-secondary" href="https://github.com/hello-iam/SNOW-Releases/releases">Changelog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>SNOW &middot; Package <code>com.snow.app</code> &middot; Signed official releases</span>
+      <div class="footer-links">
+        <a href="https://github.com/hello-iam/SNOW-Releases">GitHub Releases</a>
+        <a href="https://hello-iam.github.io/SNOW-Releases/jam/">Study Jam Link</a>
+        <a href="#privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

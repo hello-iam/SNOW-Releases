@@ -4,12 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open SNOW Study Jam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #12161c;
+      --muted: #56606d;
+      --line: #e2e0d8;
+      --accent: #0b5d7a;
+      --accent-soft: #e6f2f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1216;
+        --surface: #161b22;
+        --ink: #eef1f5;
+        --muted: #a1aab6;
+        --line: #272f3a;
+        --accent: #5ab1cf;
+        --accent-soft: #152b34;
+      }
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #050811;
-      color: #f1f5f9;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -17,57 +40,58 @@
       padding: 24px;
     }
     .card {
-      max-width: 440px;
+      max-width: 420px;
       width: 100%;
-      background: rgba(16, 23, 39, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
     }
-    h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-    p { font-size: 14px; color: #94a3b8; margin-bottom: 18px; line-height: 1.5; }
+    h1 { font-size: 21px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    p { font-size: 14px; color: var(--muted); margin-bottom: 18px; line-height: 1.55; }
     .code {
       display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px;
-      font-weight: 900;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: 0.14em;
-      color: #60a5fa;
-      background: rgba(96, 165, 250, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      padding: 8px 16px;
-      border-radius: 14px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      padding: 9px 18px;
+      border-radius: 10px;
       margin-bottom: 20px;
     }
     .btn {
       display: block;
       width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
+      padding: 12px 18px;
+      border-radius: 10px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
+      font-weight: 600;
+      font-size: 14.5px;
       margin-bottom: 10px;
       border: none;
       cursor: pointer;
     }
-    .primary { background: linear-gradient(135deg, #60a5fa, #38bdf8); color: #04101f; }
-    .secondary { background: rgba(148, 163, 184, 0.14); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.25); }
-    .note { font-size: 12px; color: #64748b; margin-top: 10px; }
+    .primary { background: var(--accent); color: #ffffff; }
+    @media (prefers-color-scheme: dark) { .primary { color: #091318; } }
+    .secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; margin-bottom: 0; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>SNOW Study Jam Invite</h1>
-    <p id="status">Opening your encrypted Study Jam room inside SNOW...</p>
+    <h1>Study Jam Invite</h1>
+    <p id="status">Opening your encrypted room inside SNOW&hellip;</p>
     <div id="roomCode" class="code" style="display:none;"></div>
     <a id="openBtn" class="btn primary" href="snow://jam">Open in SNOW</a>
     <button id="copyBtn" class="btn secondary" type="button">Copy Full Room Link</button>
     <a class="btn secondary" href="https://github.com/hello-iam/SNOW-Releases/releases/latest/download/SNOW-universal-release.apk">
-      Need SNOW? Download Latest APK
+      Download SNOW APK
     </a>
-    <p class="note">Works best with SNOW v1.1.100 or newer. Tap "Open in SNOW" if your browser did not launch the app automatically.</p>
+    <p class="note">Tap &ldquo;Open in SNOW&rdquo; if your browser did not launch the app automatically, or paste the 6-letter code inside Study Jam.</p>
   </div>
   <script>
     (function () {
